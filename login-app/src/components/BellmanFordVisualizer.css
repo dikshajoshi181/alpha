@@ -1,0 +1,257 @@
+:root {
+  --bellman-bg-color: #ffffff;
+  --bellman-text-color: #222;
+  --bellman-primary-color: #e74c3c; /* Bellman-Ford theme color */
+  --bellman-secondary-color: #f9f9f9;
+  --bellman-node-color: #f1c40f;
+  --bellman-visited-color: #27ae60;
+  --bellman-stroke-color: #fff;
+  --bellman-ai-color: #9b59b6;
+}
+
+.bellmanford.dark {
+  --bellman-bg-color: #1e1e1e;
+  --bellman-text-color: #e0e0e0;
+  --bellman-primary-color: #c0392b;
+  --bellman-secondary-color: #2c2c2c;
+  --bellman-node-color: #f39c12;
+  --bellman-visited-color: #27ae60;
+  --bellman-stroke-color: #444;
+  --bellman-ai-color: #8e44ad;
+}
+
+/* 🔹 Main container */
+.bellmanford {
+  background-color: var(--bellman-bg-color);
+  color: var(--bellman-text-color);
+  min-height: 100vh;
+  transition: background-color 0.5s, color 0.5s;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+}
+
+/* Header with title & theme toggle */
+.bellmanford-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.bellmanford-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bellman-primary-color);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+.bellmanford-toggle {
+  position: absolute;
+  right: 0;
+  background: var(--bellman-primary-color);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bellmanford-toggle:hover {
+  transform: scale(1.05);
+  filter: brightness(0.95);
+}
+
+/* Panels Layout */
+.bellmanford-panels {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bellmanford-left {
+  flex: 2;
+  min-width: 400px;
+}
+
+.bellmanford-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 300px;
+}
+
+/* Controls */
+.bellmanford-controls {
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bellmanford-controls button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bellman-primary-color), #e67e22);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bellmanford-controls button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.05);
+}
+
+.bellmanford-controls button:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* SVG Graph */
+.bellmanford svg {
+  border-radius: 10px;
+  background-color: var(--bellman-secondary-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.5s;
+}
+
+.bellmanford circle {
+  transition: fill 0.3s, stroke 0.3s, r 0.3s;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.bellmanford circle:hover {
+  stroke: var(--bellman-primary-color);
+  stroke-width: 4;
+  cursor: pointer;
+  filter: drop-shadow(0 0 8px var(--bellman-primary-color)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  transform: translateY(-2px);
+}
+
+/* Floating animation for nodes */
+.bellmanford circle.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bellmanford text {
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+/* Cards & Panels */
+.bellmanford-card {
+  background-color: var(--bellman-secondary-color);
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bellmanford-card h3 {
+  margin-top: 0;
+  color: var(--bellman-primary-color);
+}
+
+/* Pseudocode */
+.bellmanford-pseudocode pre {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-family: 'Fira Code', monospace;
+  background: #2d2d2d;
+  color: #f8f8f2;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* Complexity Charts */
+.bellmanford-complexity svg {
+  background-color: var(--bellman-secondary-color);
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Explanation */
+.bellmanford-explanation {
+  background-color: var(--bellman-secondary-color);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+}
+
+.bellmanford-ai {
+  color: var(--bellman-ai-color);
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* Bottom Section */
+.bellmanford-bottom {
+  margin-top: 30px;
+  padding: 10px 0;
+}
+
+.bellmanford-bottom h3 {
+  margin-bottom: 10px;
+  color: var(--bellman-primary-color);
+}
+
+.bellmanford-bottom ol {
+  padding-left: 20px;
+}
+
+.bellmanford-bottom li {
+  margin-bottom: 6px;
+}
+
+/* Dashed path animation */
+.bellmanford-path {
+  pointer-events: none;
+  stroke-dasharray: 8 8;
+  animation: bellman-dash 1.5s linear infinite;
+}
+
+@keyframes bellman-dash {
+  to {
+    stroke-dashoffset: 16;
+  }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .bellmanford-panels {
+    flex-direction: column;
+  }
+  .bellmanford-toggle {
+    position: static;
+    margin-top: 10px;
+  }
+}

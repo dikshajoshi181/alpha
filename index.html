@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Algo Graphi-KA — Visualizer</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">AG</div>
+        <div class="title">Algo Graphi-KA</div>
+      </div>
+
+      <div class="top-controls">
+        <div class="search-wrap">
+          <input id="globalSearch" type="search" placeholder="Search topics, e.g. merge sort" aria-label="Search algorithms">
+          <button id="searchBtn" class="icon-btn" aria-label="Search"><i class="fa fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <nav class="sidebar" aria-label="Main navigation">
+        <h4 class="nav-heading">NAVIGATION</h4>
+        <ul class="nav-list">
+          <li class="nav-item active" data-route="home"><i class="fa fa-house"></i> Home</li>
+          <li class="nav-item" data-route="dashboard"><i class="fa fa-chart-simple"></i> Dashboard</li>
+          <li class="nav-item" data-route="learn"><i class="fa fa-book"></i> Learn</li>
+        </ul>
+<!-- 
+        <div class="small-cta">
+          <button id="startExploring" class="btn primary">Start Exploring</button>
+        </div> -->
+      </nav>
+
+      <section class="main-area">
+        <div class="hero-card">
+          <div class="hero-left">
+            <h1>Master DSA Visually</h1>
+            <p>Transform complex algorithms into intuitive visual experiences. Learn by seeing, interacting, and experimenting.</p>
+            <div class="hero-actions">
+              <button id="quickStart" class="btn primary">Quick Start</button>
+              <button id="howItWorks" class="btn ghost">How it Works</button>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="feature-pill">Interactive learning</div>
+            <div class="feature-pill">Step-by-step control</div>
+            <div class="feature-pill">Build intuition</div>
+          </div>
+        </div>
+
+        <section class="workspace">
+          <div class="canvas-area" id="visualizer" aria-live="polite">
+            <div class="canvas-header">
+              <h2>Pick an Algorithm</h2>
+              <p class="canvas-sub">Click a tile to load interactive visualizer</p>
+            </div>
+
+            <div id="honeycomb" class="honeycomb" aria-label="Algorithm gallery"></div>
+
+            <div id="visualizerPlaceholder" class="canvas-placeholder">
+              <div class="placeholder-sub">Select an algorithm tile to begin</div>
+            </div>
+          </div>
+
+          <aside class="right-panel" aria-label="Right tools">
+            <section class="panel card problem-set" aria-labelledby="ps-title">
+              <div class="panel-header">
+                <h4 id="ps-title">Major Problem Set</h4>
+                <button class="icon-btn small" id="expandProblems" aria-label="Expand problems"><i class="fa fa-chevron-down"></i></button>
+              </div>
+              <ul id="problemsList" class="problems" role="list">
+                <li role="listitem" tabindex="0" data-topic="searching">Searching</li>
+                <li role="listitem" tabindex="0" data-topic="sorting">Sorting</li>
+                <li role="listitem" tabindex="0" data-topic="linkedlist">Linked List</li>
+                <li role="listitem" tabindex="0" data-topic="tree">Tree</li>
+                <li role="listitem" tabindex="0" data-topic="Graph">Graph</li>
+              </ul>
+            </section>
+
+            <section class="panel card calendar-panel" aria-labelledby="ct-title">
+              <div class="panel-header">
+                <h4 id="ct-title">Consistency Tracker</h4>
+                <div class="panel-sub">Streaks and daily activity</div>
+              </div>
+              <div id="calendarGrid" class="calendar-grid" aria-hidden="false" role="grid"></div>
+              <div class="calendar-legend">
+                <span class="legend low" aria-hidden="true"></span><small>Low</small>
+                <span class="legend med" aria-hidden="true"></span><small>Medium</small>
+                <span class="legend high" aria-hidden="true"></span><small>High</small>
+              </div>
+            </section>
+
+            <section class="panel card gauge-panel" aria-labelledby="gp-title">
+              <div class="panel-header">
+                <h4 id="gp-title">Overall Progress</h4>
+                <div class="panel-sub">Accelerometer gauge</div>
+              </div>
+
+              <div class="gauge-wrap" aria-hidden="false">
+                <svg class="gauge" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Progress gauge">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                      <stop offset="0" stop-color="#4e9af1" />
+                      <stop offset="1" stop-color="#28c76f" />
+                    </linearGradient>
+                  </defs>
+
+                  <path d="M10 95 A90 90 0 0 1 190 95" stroke="rgba(255,255,255,0.12)" stroke-width="10" fill="none" />
+                  <path d="M20 95 A80 80 0 0 1 180 95" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" fill="none" id="progressArc" stroke-dasharray="251" stroke-dashoffset="251" />
+
+                  <g transform="translate(100,95)">
+                    <line id="needle" x1="0" y1="0" x2="0" y2="-70" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate(-90)"></line>
+                    <circle cx="0" cy="0" r="5" fill="#111"></circle>
+                  </g>
+                </svg>
+
+                <div class="gauge-meta">
+                  <div class="gauge-percent" id="gaugePercent">0%</div>
+                  <div class="gauge-text">Completed</div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
